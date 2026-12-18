@@ -289,3 +289,13 @@ footer p {
     margin-bottom: 6px;
   }
 }
+
+.steps .ticket {
+  font-size: 14px;
+  color: #444;
+  background: #fff8e1;
+  border: 1px solid #f0dca0;
+  padding: 3px 8px;
+  display: inline-block;
+  margin: 4px 0;
+}

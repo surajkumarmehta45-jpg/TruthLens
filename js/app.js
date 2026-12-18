@@ -148,6 +148,23 @@ function stationName(i) {
   return "<b>" + escapeHtml(city.stations[i].name) + "</b>";
 }
 
+// "Ticket: about Rs 32 (8.4 km on Delhi Metro)"
+function ticketText(t, isFirst) {
+  return (isFirst ? "Ticket" : "New ticket needed") + ": about <b>&#8377;" + t.fare + "</b> (" +
+    t.km.toFixed(1) + " km on " + escapeHtml(t.system) + ")";
+}
+
+function fareNote(fare) {
+  let text = "Fares are for a normal token or QR ticket on a weekday. Smart cards and Sundays are often cheaper.";
+  if (fare.tickets.length > 1) {
+    text += " This trip uses " + fare.tickets.length + " different operators, so you pay each one separately.";
+  }
+  if (!fare.exact) {
+    text += " The fare chart for part of this trip could not be fully checked, so treat it as a rough estimate.";
+  }
+  return text;
+}
+
 function showRoute() {
   const from = parseInt(fromSelect.value);
   const to = parseInt(toSelect.value);
@@ -180,17 +197,22 @@ function showRoute() {
     }
   });
   const changes = rides - 1;
+  const fare = routeFare(city, steps);
+  const ticketAt = {};
+  fare.tickets.forEach(function (t) { ticketAt[t.firstStep] = t; });
   document.getElementById("summary").innerHTML =
     "About <b>" + Math.round(result.minutes) + " min</b> &middot; " +
     stops + (stops === 1 ? " stop" : " stops") + " &middot; " +
-    (changes === 0 ? "no change" : changes + (changes === 1 ? " change" : " changes"));
+    (changes === 0 ? "no change" : changes + (changes === 1 ? " change" : " changes")) +
+    " &middot; Fare about <b>&#8377;" + fare.total + "</b>";
+  document.getElementById("fareNote").textContent = fareNote(fare);
 
   // steps
   const ol = document.getElementById("steps");
   let html = '<li class="start"><p>Start at ' + stationName(from) + " metro station.</p></li>";
   let prevRide = null;
 
-  steps.forEach(function (s) {
+  steps.forEach(function (s, idx) {
     if (s.type === "walk") {
       const m = distanceMetres(city.stations[s.from], city.stations[s.to]);
       html += '<li class="walk"><p><b>Walk</b> from ' + stationName(s.from) + " to " + stationName(s.to) +
@@ -215,6 +237,7 @@ function showRoute() {
     const middle = s.stations.slice(1, -1).map(function (i) { return escapeHtml(city.stations[i].name); });
     html += '<li style="border-left-color:' + line.color + '">' +
       "<p>" + lineTag(line) + "</p>" +
+      (ticketAt[idx] ? '<p class="ticket">' + ticketText(ticketAt[idx], ticketAt[idx] === fare.tickets[0]) + "</p>" : "") +
       "<p>Board at " + stationName(first) + ", platform for trains <b>towards " +
       escapeHtml(city.stations[s.towards].name) + "</b>.</p>" +
       "<p>Ride " + n + (n === 1 ? " stop" : " stops") + " and get off at " + stationName(last) + ".</p>" +

@@ -132,15 +132,16 @@ function splitRide(line, stations) {
   while (start < stations.length - 1) {
     let best = null, bestCount = 0;
     services.forEach(function (s) {
-      const idx = s.indexOf(stations[start]);
-      if (idx < 0) return;
-      let count = 0;
-      while (start + count + 1 < stations.length && s[idx + count + 1] === stations[start + count + 1]) {
-        count++;
-      }
-      if (count > bestCount || (count === bestCount && count > 0 && s.length > best.length)) {
-        best = s;
-        bestCount = count;
+      // a loop line can pass the same station twice, so try every place it appears
+      for (let idx = s.indexOf(stations[start]); idx >= 0; idx = s.indexOf(stations[start], idx + 1)) {
+        let count = 0;
+        while (start + count + 1 < stations.length && s[idx + count + 1] === stations[start + count + 1]) {
+          count++;
+        }
+        if (count > bestCount || (count === bestCount && count > 0 && s.length > best.length)) {
+          best = s;
+          bestCount = count;
+        }
       }
     });
     if (!best) break;
