@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetroMarg - Metro Route Guide for Indian Cities</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="flag-strip"><span></span><span></span><span></span></div>
+
+  <header>
+    <div class="container">
+      <h1>MetroMarg</h1>
+      <p class="tagline">Metro route guide for Indian cities</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="box">
+      <div class="planner">
+        <div class="india">
+          <h2>Choose a city</h2>
+          <svg id="indiaMap"></svg>
+          <p class="hint" id="cityCount"></p>
+        </div>
+
+        <div class="form">
+          <h2>Plan your trip</h2>
+
+          <label for="citySelect">City</label>
+          <select id="citySelect"></select>
+
+          <label for="fromSelect">From (boarding station)</label>
+          <select id="fromSelect"></select>
+
+          <button id="swapBtn" class="secondary small" title="Swap from and to">Swap &uarr;&darr;</button>
+
+          <label for="toSelect">To (destination station)</label>
+          <select id="toSelect"></select>
+
+          <div class="buttons">
+            <button id="findBtn">Find route</button>
+            <button id="locateBtn" class="secondary">Use my location</button>
+          </div>
+          <p class="hint" id="formMsg">Tip: you can also click stations on the city map below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="box hidden">
+      <h2>Your route</h2>
+      <p id="summary" class="summary"></p>
+      <ol id="steps" class="steps"></ol>
+      <p class="note">Platform numbers are different at every station, so look for the signboard
+        that says the name shown after <b>towards</b>. That is the end station of the line in your direction.</p>
+    </section>
+
+    <section class="box">
+      <div class="map-head">
+        <h2 id="mapTitle">Metro map</h2>
+        <div class="map-buttons">
+          <button id="zoomInBtn" class="secondary small" title="Zoom in">+</button>
+          <button id="zoomOutBtn" class="secondary small" title="Zoom out">&minus;</button>
+          <button id="fullMapBtn" class="secondary small">Full map</button>
+          <button id="routeMapBtn" class="secondary small hidden">My route</button>
+        </div>
+      </div>
+      <svg id="cityMap"></svg>
+      <p class="hint">Drag to move the map. Use + and &minus; to zoom. Station names appear as you zoom in.</p>
+      <h3>Lines in this city</h3>
+      <ul id="lineList" class="line-list"></ul>
+    </section>
+
+    <section class="box">
+      <h2>How it works</h2>
+      <p>Every metro station is stored with the lines that stop there, in the order the trains run.
+        When you pick two stations, MetroMarg searches all possible paths (using Dijkstra's shortest
+        path method) and picks the one with the lowest total time. Changing lines adds 5 minutes,
+        so routes with fewer changes are preferred.</p>
+      <p>Travel times are estimated from the distance between stations, so treat them as a rough guide.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Metro data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL).
+        India outline from <a href="https://www.naturalearthdata.com/" target="_blank">Natural Earth</a>.</p>
+      <p>MetroMarg &middot; College Project</p>
+    </div>
+  </footer>
+
+  <script src="data/india.js"></script>
+  <script src="data/metro.js"></script>
+  <script src="js/route.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

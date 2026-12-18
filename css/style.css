@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #222;
+  background: #f4f4f4;
+}
+
+a {
+  color: #1a4f8b;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* saffron, white, green strip on top */
+.flag-strip {
+  display: flex;
+  height: 6px;
+}
+.flag-strip span {
+  flex: 1;
+}
+.flag-strip span:nth-child(1) { background: #ff9933; }
+.flag-strip span:nth-child(2) { background: #ffffff; }
+.flag-strip span:nth-child(3) { background: #138808; }
+
+header {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 16px 0;
+}
+
+header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  color: #0b3d7a;
+}
+
+.tagline {
+  margin: 0;
+  color: #666;
+}
+
+main {
+  padding-top: 20px;
+  padding-bottom: 10px;
+}
+
+.box {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 21px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 20px 0 8px;
+}
+
+.hint {
+  color: #666;
+  font-size: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* planner */
+.planner {
+  display: flex;
+  gap: 30px;
+}
+
+.india {
+  flex: 1;
+  min-width: 0;
+}
+
+.form {
+  flex: 1;
+  min-width: 0;
+}
+
+#indiaMap {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 12px 0 4px;
+}
+
+select {
+  width: 100%;
+  padding: 8px;
+  font-size: 15px;
+  border: 1px solid #bbb;
+  background: #fff;
+}
+
+select:focus {
+  outline: none;
+  border-color: #0b3d7a;
+}
+
+.buttons {
+  margin-top: 16px;
+}
+
+button {
+  font-size: 15px;
+  padding: 8px 18px;
+  margin-right: 6px;
+  border: 1px solid #0b3d7a;
+  background: #0b3d7a;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #082d5a;
+}
+
+button.secondary {
+  background: #fff;
+  color: #0b3d7a;
+}
+
+button.secondary:hover {
+  background: #eef3f9;
+}
+
+button.small {
+  font-size: 13px;
+  padding: 4px 10px;
+}
+
+#swapBtn {
+  margin-top: 8px;
+}
+
+/* result */
+.summary {
+  font-size: 17px;
+  background: #f0f5fb;
+  border: 1px solid #cfdcec;
+  padding: 10px 12px;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.steps li {
+  border-left: 5px solid #999;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: #fafafa;
+}
+
+.steps li.start { border-left-color: #138808; }
+.steps li.end { border-left-color: #c62828; }
+.steps li.change, .steps li.walk { border-left-color: #999; border-left-style: dotted; }
+
+.steps p {
+  margin: 2px 0;
+}
+
+.line-tag {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 1px 8px;
+  border-radius: 3px;
+}
+
+.steps details {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #555;
+}
+
+.steps summary {
+  cursor: pointer;
+  color: #1a4f8b;
+}
+
+.note {
+  background: #fff8e1;
+  border: 1px solid #f0d98c;
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* city map */
+.map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+#cityMap {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #e3e3e3;
+  background: #fcfcfa;
+  cursor: grab;
+}
+
+#cityMap .stn {
+  cursor: pointer;
+}
+
+.map-buttons button {
+  margin: 0 0 0 4px;
+  min-width: 30px;
+}
+
+.line-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+}
+
+.line-list li {
+  margin-bottom: 6px;
+  break-inside: avoid;
+  font-size: 15px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 22px;
+  height: 6px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.line-list small {
+  color: #777;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  padding: 0 0 30px;
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+@media (max-width: 700px) {
+  .planner {
+    flex-direction: column;
+    gap: 0;
+  }
+  .line-list {
+    columns: 1;
+  }
+  button {
+    margin-bottom: 6px;
+  }
+}
